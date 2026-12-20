@@ -12,12 +12,14 @@ import os
 def main():
     in_dir = os.environ.get("MAKEFUN_INPUT_DIR", "/input")
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    name = os.listdir(in_dir)[0]
+    names = [n for n in os.listdir(in_dir) if n.endswith(".in")]
+    name = names[0] if names else os.listdir(in_dir)[0]
     with open(os.path.join(in_dir, name), "rb") as f:
         data = f.read()
     total = 0
+    even_last = b"02468"
     for tok in data.split():
-        if tok[-1] in b"02468":
+        if tok[-1] in even_last:
             x = int(tok)
             total += x * x
     os.makedirs(out_dir, exist_ok=True)
